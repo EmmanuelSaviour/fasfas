@@ -1,11 +1,10 @@
+
 import { Link } from "react-router-dom";
 import Navbar from "../components/layout/Navbar";
-import NearbyRunners from "../components/community/NearbyRunners";
-
 
 function Community() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white dark:bg-[#071B14]">
 
       {/* Navigation */}
       <Navbar />
@@ -67,7 +66,7 @@ function Community() {
             {/* Forest Card */}
             <Link
               to="/community/forest"
-              className="group block rounded-3xl border border-emerald-100 bg-emerald-50 p-10 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className="group block rounded-3xl border border-emerald-100 bg-emerald-50 p-10 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-[#254536] dark:bg-[#10271E]"
             >
 
               <div className="text-7xl transition-transform duration-300 group-hover:scale-105">
@@ -107,11 +106,8 @@ function Community() {
         </div>
       </section>
 
-      {/* Nearby Runners */}
-          <NearbyRunners />
-
       {/* Community Values */}
-      <section className="bg-gray-50 px-6 py-20">
+      <section className="bg-gray-50 px-6 py-20 dark:bg-[#0B2118]">
         <div className="mx-auto max-w-6xl text-center">
 
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600">
@@ -124,7 +120,7 @@ function Community() {
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
 
-            <div className="rounded-2xl bg-white p-8 shadow-sm">
+            <div className="rounded-2xl bg-white p-8 shadow-sm dark:bg-[#10271E]">
 
               <div className="text-4xl">
                 🏃
@@ -140,7 +136,7 @@ function Community() {
 
             </div>
 
-            <div className="rounded-2xl bg-white p-8 shadow-sm">
+            <div className="rounded-2xl bg-white p-8 shadow-sm dark:bg-[#10271E]">
 
               <div className="text-4xl">
                 🤝
@@ -156,7 +152,7 @@ function Community() {
 
             </div>
 
-            <div className="rounded-2xl bg-white p-8 shadow-sm">
+            <div className="rounded-2xl bg-white p-8 shadow-sm dark:bg-[#10271E]">
 
               <div className="text-4xl">
                 🌱

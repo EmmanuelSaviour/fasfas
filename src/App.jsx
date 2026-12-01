@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -10,7 +11,6 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
-import Run from "./pages/Run";
 import Runs from "./pages/Runs";
 import Progress from "./pages/Progress";
 import Profile from "./pages/Profile";
@@ -21,55 +21,27 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-
         {/* ================= Public Pages ================= */}
 
-        <Route
-          path="/"
-          element={<Home />}
-        />
+        <Route path="/" element={<Home />} />
 
-        <Route
-          path="/about"
-          element={<About />}
-        />
+        <Route path="/about" element={<About />} />
 
-        <Route
-          path="/community"
-          element={<Community />}
-        />
+        <Route path="/community" element={<Community />} />
 
-        <Route
-          path="/community/forest"
-          element={<CommunityForest />}
-        />
+        <Route path="/community/forest" element={<CommunityForest />} />
 
-        <Route
-          path="/contact"
-          element={<Contact />}
-        />
+        <Route path="/contact" element={<Contact />} />
 
         {/* ================= Authentication ================= */}
 
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+        <Route path="/login" element={<Login />} />
 
-        <Route
-          path="/forgot-password"
-          element={<ForgotPassword />}
-        />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
 
-        <Route
-          path="/reset-password"
-          element={<ResetPassword />}
-        />
+        <Route path="/reset-password" element={<ResetPassword />} />
 
-        <Route
-          path="/register"
-          element={<Register />}
-        />
+        <Route path="/register" element={<Register />} />
 
         {/* ================= Protected Pages ================= */}
 
@@ -82,11 +54,12 @@ function App() {
           }
         />
 
+        {/* Website run feature disabled */}
         <Route
           path="/run"
           element={
             <ProtectedRoute>
-              <Run />
+              <Navigate to="/dashboard" replace />
             </ProtectedRoute>
           }
         />
@@ -117,7 +90,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
       </Routes>
     </BrowserRouter>
   );

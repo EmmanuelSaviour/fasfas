@@ -1,23 +1,23 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import logo from "../../assets/logos/fasfas-logo.png";
+import ThemeToggle from "../ui/ThemeToggle";
 
 function Navbar() {
-  const [menuOpen, setMenuOpen] =
-    useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinkClass = ({ isActive }) =>
     `border-b-2 pb-1 transition-all duration-300 ${
       isActive
         ? "border-emerald-600 text-emerald-600"
-        : "border-transparent text-gray-700 hover:border-emerald-600 hover:text-emerald-600"
+        : "border-transparent text-gray-700 hover:border-emerald-600 hover:text-emerald-600 dark:text-gray-300 dark:hover:text-emerald-400"
     }`;
 
   const mobileNavLinkClass = ({ isActive }) =>
     `block w-full rounded-xl px-4 py-3 text-base font-semibold transition-all duration-200 ${
       isActive
-        ? "bg-emerald-50 text-emerald-700"
-        : "text-gray-700 hover:bg-gray-50 hover:text-emerald-600"
+        ? "bg-emerald-50 text-emerald-700 dark:bg-[#163B2B] dark:text-emerald-300"
+        : "text-gray-700 hover:bg-gray-50 hover:text-emerald-600 dark:text-gray-300 dark:hover:bg-[#163B2B] dark:hover:text-emerald-400"
     }`;
 
   const closeMenu = () => {
@@ -25,22 +25,15 @@ function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-emerald-100 bg-white/80 shadow-sm backdrop-blur-xl">
-
-      {/* ================================ */}
-      {/* Main Navbar */}
-      {/* ================================ */}
-
+    <nav className="sticky top-0 z-50 border-b border-emerald-100 bg-white/80 shadow-sm backdrop-blur-xl dark:border-[#254536] dark:bg-[#071B14]/90">
       <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between px-4 py-3 sm:px-6 md:h-24 md:px-8 md:py-0">
-
-        {/* ================= Brand ================= */}
-
+        {/* Brand */}
         <NavLink
           to="/"
           onClick={closeMenu}
           className="group flex min-w-0 cursor-pointer items-center"
         >
-          <div className="flex shrink-0 items-center translate-y-2">
+          <div className="flex shrink-0 translate-y-2 items-center">
             <img
               src={logo}
               alt="FasFas Logo"
@@ -49,56 +42,40 @@ function Navbar() {
           </div>
         </NavLink>
 
-        {/* ================= Desktop Navigation ================= */}
-
+        {/* Desktop Navigation */}
         <ul className="hidden items-center gap-12 text-base font-semibold md:flex">
-
           <li>
-            <NavLink
-              to="/"
-              end
-              className={navLinkClass}
-            >
+            <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
           </li>
 
           <li>
-            <NavLink
-              to="/about"
-              className={navLinkClass}
-            >
+            <NavLink to="/about" className={navLinkClass}>
               About
             </NavLink>
           </li>
 
           <li>
-            <NavLink
-              to="/community"
-              className={navLinkClass}
-            >
+            <NavLink to="/community" className={navLinkClass}>
               Community
             </NavLink>
           </li>
 
           <li>
-            <NavLink
-              to="/contact"
-              className={navLinkClass}
-            >
+            <NavLink to="/contact" className={navLinkClass}>
               Contact
             </NavLink>
           </li>
-
         </ul>
 
-        {/* ================= Desktop Actions ================= */}
-
-        <div className="hidden items-center gap-4 md:flex">
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
 
           <NavLink
             to="/login"
-            className="rounded-xl px-5 py-2.5 font-semibold text-emerald-700 transition-all duration-300 hover:bg-emerald-50"
+            className="rounded-xl px-5 py-2.5 font-semibold text-emerald-700 transition-all duration-300 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-[#163B2B]"
           >
             🌿 Continue Growing
           </NavLink>
@@ -109,40 +86,32 @@ function Navbar() {
           >
             🌱 Plant Your Tree
           </NavLink>
-
         </div>
 
-        {/* ================= Mobile Menu Button ================= */}
+        {/* Mobile Actions */}
+        <div className="flex shrink-0 items-center gap-2 md:hidden">
+          <ThemeToggle />
 
-        <button
-          type="button"
-          onClick={() =>
-            setMenuOpen(
-              (previous) => !previous
-            )
-          }
-          aria-label={
-            menuOpen
-              ? "Close navigation menu"
-              : "Open navigation menu"
-          }
-          aria-expanded={menuOpen}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-2xl text-gray-700 transition-all duration-200 hover:bg-gray-100 active:scale-95 md:hidden"
-        >
-          {menuOpen ? "✕" : "☰"}
-        </button>
-
+          <button
+            type="button"
+            onClick={() => setMenuOpen((previous) => !previous)}
+            aria-label={
+              menuOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+            }
+            aria-expanded={menuOpen}
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-2xl text-gray-700 transition-all duration-200 hover:bg-gray-100 active:scale-95 dark:text-gray-200 dark:hover:bg-[#163B2B]"
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
+        </div>
       </div>
 
-      {/* ================================ */}
       {/* Mobile Navigation */}
-      {/* ================================ */}
-
       {menuOpen && (
-        <div className="border-t border-emerald-100 bg-white px-4 pb-5 pt-3 shadow-md md:hidden">
-
+        <div className="border-t border-emerald-100 bg-white px-4 pb-5 pt-3 shadow-md dark:border-[#254536] dark:bg-[#10271E] md:hidden">
           <ul className="space-y-1">
-
             <li>
               <NavLink
                 to="/"
@@ -183,17 +152,13 @@ function Navbar() {
                 ✉️ Contact
               </NavLink>
             </li>
-
           </ul>
 
-          {/* ================= Mobile Actions ================= */}
-
-          <div className="mt-3 space-y-2 border-t border-gray-100 pt-3">
-
+          <div className="mt-3 space-y-2 border-t border-gray-100 pt-3 dark:border-[#254536]">
             <NavLink
               to="/login"
               onClick={closeMenu}
-              className="block w-full rounded-xl px-4 py-3 text-center font-semibold text-emerald-700 transition-all duration-200 hover:bg-emerald-50"
+              className="block w-full rounded-xl px-4 py-3 text-center font-semibold text-emerald-700 transition-all duration-200 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-[#163B2B]"
             >
               🌿 Continue Growing
             </NavLink>
@@ -205,12 +170,9 @@ function Navbar() {
             >
               🌱 Plant Your Tree
             </NavLink>
-
           </div>
-
         </div>
       )}
-
     </nav>
   );
 }

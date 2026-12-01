@@ -1,8 +1,13 @@
 
-import { useNavigate } from "react-router-dom";
 import DashboardNavbar from "../components/layout/DashboardNavbar";
 import ConsistencyTree from "../components/ui/ConsistencyTree";
 import { useRun } from "../context/RunContext";
+import { useAuth } from "../context/AuthContext";
+
+import maleBlackGreen from "../assets/avatars/male-black-green.png";
+import maleWhiteBlue from "../assets/avatars/male-white-blue.png";
+import femaleBlackBlue from "../assets/avatars/female-black-blue.png";
+import femaleWhiteGreen from "../assets/avatars/female-white-green.png";
 
 import {
   getRank,
@@ -10,6 +15,13 @@ import {
   getRunsUntilNextRank,
   getRankProgress,
 } from "../utils/rankUtils";
+
+const AVATAR_IMAGES = {
+  "male-black-green": maleBlackGreen,
+  "male-white-blue": maleWhiteBlue,
+  "female-black-blue": femaleBlackBlue,
+  "female-white-green": femaleWhiteGreen,
+};
 
 function formatDuration(seconds) {
   const totalSeconds = Number(seconds) || 0;
@@ -48,7 +60,7 @@ function formatRunDate(date) {
 }
 
 function Dashboard() {
-  const navigate = useNavigate();
+  const { user } = useAuth();
 
   const {
     runs,
@@ -56,6 +68,10 @@ function Dashboard() {
     totalDistance,
     currentStreak,
   } = useRun();
+
+  // Use the avatar selected in the user's Profile.
+  const selectedAvatar =
+    AVATAR_IMAGES[user?.avatar] || maleBlackGreen;
 
   // FasFas Rank
   const currentRank = getRank(verifiedRuns);
@@ -107,7 +123,11 @@ function Dashboard() {
 
             {/* Verified Runs */}
             <div className="rounded-2xl bg-white p-5 shadow-sm sm:p-6">
-              <div className="text-3xl">🏃</div>
+              <img
+                src={selectedAvatar}
+                alt="Your selected runner avatar"
+                className="h-12 w-12 object-contain sm:h-14 sm:w-14"
+              />
 
               <p className="mt-3 text-sm font-medium text-gray-500 sm:mt-4">
                 Verified Runs
@@ -203,8 +223,18 @@ function Dashboard() {
                   : `Become a ${nextRank}`}
               </h2>
 
-              <div className="mt-5 text-5xl sm:mt-6 sm:text-6xl">
-                {isPermanent ? "🌳" : "🏃"}
+              <div className="mt-5 sm:mt-6">
+                {isPermanent ? (
+                  <div className="text-5xl sm:text-6xl">
+                    🌳
+                  </div>
+                ) : (
+                  <img
+                    src={selectedAvatar}
+                    alt="Your selected runner avatar"
+                    className="h-16 w-16 object-contain sm:h-20 sm:w-20"
+                  />
+                )}
               </div>
 
               <p className="mt-5 text-sm leading-relaxed text-gray-600 sm:mt-6 sm:text-base">
@@ -380,32 +410,6 @@ function Dashboard() {
                 ))}
               </div>
             )}
-          </section>
-
-          {/* Start Run */}
-          <section className="mt-6 rounded-3xl bg-white p-6 text-center shadow-sm sm:mt-8 sm:p-8">
-            <div className="mx-auto max-w-2xl">
-              <div className="text-4xl sm:text-5xl">
-                🏃‍♂️
-              </div>
-
-              <h2 className="mt-4 text-2xl font-bold text-gray-900 sm:mt-5 sm:text-3xl">
-                Ready for your next run?
-              </h2>
-
-              <p className="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
-                Your verified runs are the foundation of
-                your FasFas journey. Lace up and keep
-                moving.
-              </p>
-
-              <button
-                onClick={() => navigate("/run")}
-                className="mt-6 rounded-xl bg-emerald-600 px-7 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:scale-105 hover:bg-emerald-700 hover:shadow-lg active:scale-95 sm:mt-7 sm:px-8"
-              >
-                🏃 Start a Run
-              </button>
-            </div>
           </section>
 
         </div>

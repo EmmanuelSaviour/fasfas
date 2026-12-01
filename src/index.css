@@ -1,5 +1,158 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  background: #f8fafc;
+  color: #0f172b;
+}
+
+:root.dark {
+  color-scheme: dark;
+  background: #071b14;
+  color: #f1f5f9;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #f8fafc;
+  color: #0f172b;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.dark body {
+  background: #071b14;
+  color: #f1f5f9;
+}
+
+/*
+  ==========================================
+  FasFas Dark Theme
+  ==========================================
+  These overrides allow existing pages and
+  components to adopt dark mode without
+  changing their existing layout or behavior.
+*/
+
+.dark .bg-white {
+  background-color: #10271e !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: #0b2118 !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: #10271e !important;
+}
+
+.dark .bg-gray-200 {
+  background-color: #254536 !important;
+}
+
+.dark .text-gray-900 {
+  color: #f1f5f9 !important;
+}
+
+.dark .text-gray-800 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-gray-700 {
+  color: #d1ddd5 !important;
+}
+
+.dark .text-gray-600 {
+  color: #a7b8ae !important;
+}
+
+.dark .text-gray-500 {
+  color: #94a99c !important;
+}
+
+.dark .text-gray-400 {
+  color: #82988a !important;
+}
+
+.dark .border-gray-100 {
+  border-color: #254536 !important;
+}
+
+.dark .border-gray-200 {
+  border-color: #315442 !important;
+}
+
+.dark .divide-gray-100 > :not(:last-child) {
+  border-color: #254536 !important;
+}
+
+.dark .bg-emerald-50 {
+  background-color: #163b2b !important;
+}
+
+.dark .bg-emerald-100 {
+  background-color: #1b4933 !important;
+}
+
+.dark .text-emerald-700 {
+  color: #6ee7a0 !important;
+}
+
+.dark .text-emerald-600 {
+  color: #4ade80 !important;
+}
+
+.dark .text-emerald-800 {
+  color: #86efac !important;
+}
+
+.dark .border-emerald-100 {
+  border-color: #254536 !important;
+}
+
+.dark .border-emerald-200 {
+  border-color: #315442 !important;
+}
+
+/* Inputs and form controls */
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #0b2118;
+  color: #f1f5f9;
+  border-color: #315442;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #82988a;
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  border-color: #2dba4e;
+}
+
+/* Keep gradient hero sections readable. */
+
+.dark .bg-gradient-to-br,
+.dark .bg-gradient-to-b {
+  color: inherit;
+}
+
+/* Animation */
+
 @keyframes fasfasMove {
   0% {
     transform: translateX(0);
@@ -17,5 +170,12 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-\[fasfasMove_3s_ease-in-out_infinite\] {
     animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
