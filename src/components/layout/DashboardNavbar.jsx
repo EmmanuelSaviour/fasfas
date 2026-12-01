@@ -1,3 +1,4 @@
+
 import {
   Link,
   NavLink,
@@ -40,6 +41,7 @@ function DashboardNavbar() {
   return (
     <header className="relative border-b border-gray-100 bg-white shadow-sm dark:border-[#254536] dark:bg-[#071B14]">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
+
         {/* Logo */}
         <Link
           to="/dashboard"
@@ -97,9 +99,12 @@ function DashboardNavbar() {
         </div>
 
         {/* Mobile Actions */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
+        <div className="flex shrink-0 items-center gap-2 md:hidden">
 
+          {/* Theme Toggle */}
+          <ThemeToggle mobile />
+
+          {/* Navigation Menu Button */}
           <button
             type="button"
             onClick={() => setMenuOpen((previous) => !previous)}
@@ -109,7 +114,7 @@ function DashboardNavbar() {
                 : "Open navigation menu"
             }
             aria-expanded={menuOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-2xl text-gray-700 transition-all duration-200 hover:bg-gray-100 active:scale-95 dark:text-gray-200 dark:hover:bg-[#163B2B]"
+            className="box-border flex !h-11 !w-11 !min-h-11 !min-w-11 shrink-0 items-center justify-center rounded-xl p-0 text-2xl leading-none text-gray-700 transition-all duration-200 hover:bg-gray-100 active:scale-95 dark:text-gray-200 dark:hover:bg-[#163B2B]"
           >
             {menuOpen ? "✕" : "☰"}
           </button>

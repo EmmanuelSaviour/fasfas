@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import logo from "../../assets/logos/fasfas-logo.png";
@@ -27,6 +28,7 @@ function Navbar() {
   return (
     <nav className="sticky top-0 z-50 border-b border-emerald-100 bg-white/80 shadow-sm backdrop-blur-xl dark:border-[#254536] dark:bg-[#071B14]/90">
       <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between px-4 py-3 sm:px-6 md:h-24 md:px-8 md:py-0">
+
         {/* Brand */}
         <NavLink
           to="/"
@@ -82,7 +84,7 @@ function Navbar() {
 
           <NavLink
             to="/register"
-            className="rounded-xl bg-emerald-600 px-7 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:scale-105 hover:bg-emerald-700 hover:shadow-lg active:scale-95"
+            className="rounded-xl bg-emerald-600 px-7 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:scale-105 hover:bg-emerald-700 active:scale-95"
           >
             🌱 Plant Your Tree
           </NavLink>
@@ -90,8 +92,11 @@ function Navbar() {
 
         {/* Mobile Actions */}
         <div className="flex shrink-0 items-center gap-2 md:hidden">
-          <ThemeToggle />
 
+          {/* Theme Toggle */}
+          <ThemeToggle mobile />
+
+          {/* Navigation Menu Button */}
           <button
             type="button"
             onClick={() => setMenuOpen((previous) => !previous)}
@@ -101,7 +106,7 @@ function Navbar() {
                 : "Open navigation menu"
             }
             aria-expanded={menuOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-xl text-2xl text-gray-700 transition-all duration-200 hover:bg-gray-100 active:scale-95 dark:text-gray-200 dark:hover:bg-[#163B2B]"
+            className="!box-border !flex !h-11 !w-11 !min-h-11 !min-w-11 shrink-0 items-center justify-center rounded-xl !p-0 text-2xl leading-none text-gray-700 transition-all duration-200 hover:bg-gray-100 active:scale-95 dark:text-gray-200 dark:hover:bg-[#163B2B]"
           >
             {menuOpen ? "✕" : "☰"}
           </button>
